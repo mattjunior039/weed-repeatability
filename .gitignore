@@ -1,0 +1,5 @@
+data/*
+!data/splits.csv
+.venv/
+__pycache__/
+.DS_Store
