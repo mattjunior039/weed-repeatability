@@ -92,3 +92,7 @@ Photos and annotations are from the Moving Fields Weed Dataset, [mediaTUM 171736
 | ZEALP | *Zea mays*, variety Lidea Palladium | maize |
 
 Codes are EPPO codes, except SORFR and ZEALP, which are the dataset's codes for the two crop varieties.
+
+## License
+
+The code is MIT-licensed ([LICENSE](LICENSE)). The photos and annotations, including the cropped examples in the figures, come from the Moving Fields Weed Dataset and stay under its CC BY 4.0 license.
