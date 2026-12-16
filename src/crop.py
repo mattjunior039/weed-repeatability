@@ -66,8 +66,10 @@ def do_tray(job):
     zpath, photos = job
     out = []
     with zipfile.ZipFile(zpath) as z:
+        # look photos up by tray + timestamp: maize zips name them ZEAMX_..., gt.csv says ZEALP_...
+        member = {n.split("_", 1)[1]: n for n in z.namelist() if n.endswith(".jpeg")}
         for fname, all_boxes, sel in photos:
-            im = Image.open(z.open(fname.split("/", 1)[1] + ".jpeg")).convert("RGB")
+            im = Image.open(z.open(member[fname.rsplit("/", 1)[1].split("_", 1)[1] + ".jpeg"])).convert("RGB")
             W, H = im.size
             for bbox_id, x0, y0, x1, y1 in (map(int, r) for r in sel):
                 crop = f"data/crops/{bbox_id}.jpg"
