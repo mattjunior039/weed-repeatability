@@ -1,0 +1,491 @@
+{
+ "split": "test",
+ "plan_md_commit": "bfd4204 2026-12-16T01:10:11-08:00",
+ "crops": 8904,
+ "plants": 337,
+ "trays": 29,
+ "same_day_pairs": 7634,
+ "models": {
+  "bioclip2": {
+   "accuracy": {
+    "est": 0.8796,
+    "plant_ci": [
+     0.8625,
+     0.8951
+    ],
+    "tray_ci": [
+     0.8433,
+     0.9196
+    ]
+   },
+   "flip_rate": {
+    "est": 0.1809,
+    "plant_ci": [
+     0.1462,
+     0.2203
+    ],
+    "tray_ci": [
+     0.0948,
+     0.2229
+    ]
+   },
+   "confidence_gap": {
+    "est": 0.0991,
+    "plant_ci": [
+     0.0871,
+     0.1113
+    ],
+    "tray_ci": [
+     0.0644,
+     0.1169
+    ]
+   }
+  },
+  "bioclip2_tta": {
+   "accuracy": {
+    "est": 0.8993,
+    "plant_ci": [
+     0.8823,
+     0.9143
+    ],
+    "tray_ci": [
+     0.864,
+     0.9357
+    ]
+   },
+   "flip_rate": {
+    "est": 0.1299,
+    "plant_ci": [
+     0.0942,
+     0.1693
+    ],
+    "tray_ci": [
+     0.0768,
+     0.1587
+    ]
+   },
+   "confidence_gap": {
+    "est": 0.0896,
+    "plant_ci": [
+     0.0785,
+     0.1017
+    ],
+    "tray_ci": [
+     0.0619,
+     0.1033
+    ]
+   },
+   "minus_baseline": {
+    "accuracy": {
+     "est": 0.0197,
+     "plant_ci": [
+      0.0132,
+      0.0266
+     ],
+     "tray_ci": [
+      0.0119,
+      0.0278
+     ]
+    },
+    "flip_rate": {
+     "est": -0.051,
+     "plant_ci": [
+      -0.0801,
+      -0.0257
+     ],
+     "tray_ci": [
+      -0.072,
+      -0.0158
+     ]
+    },
+    "confidence_gap": {
+     "est": -0.0095,
+     "plant_ci": [
+      -0.018,
+      -0.0016
+     ],
+     "tray_ci": [
+      -0.0142,
+      -0.0006
+     ]
+    }
+   }
+  },
+  "bioclip2_wccn": {
+   "accuracy": {
+    "est": 0.8484,
+    "plant_ci": [
+     0.8289,
+     0.8675
+    ],
+    "tray_ci": [
+     0.811,
+     0.8923
+    ]
+   },
+   "flip_rate": {
+    "est": 0.199,
+    "plant_ci": [
+     0.1606,
+     0.2389
+    ],
+    "tray_ci": [
+     0.1279,
+     0.2336
+    ]
+   },
+   "confidence_gap": {
+    "est": 0.1039,
+    "plant_ci": [
+     0.0946,
+     0.1136
+    ],
+    "tray_ci": [
+     0.0798,
+     0.1159
+    ]
+   },
+   "minus_baseline": {
+    "accuracy": {
+     "est": -0.0312,
+     "plant_ci": [
+      -0.0399,
+      -0.0221
+     ],
+     "tray_ci": [
+      -0.0392,
+      -0.0224
+     ]
+    },
+    "flip_rate": {
+     "est": 0.0181,
+     "plant_ci": [
+      -0.0081,
+      0.0447
+     ],
+     "tray_ci": [
+      0.0065,
+      0.042
+     ]
+    },
+    "confidence_gap": {
+     "est": 0.0048,
+     "plant_ci": [
+      -0.0031,
+      0.0127
+     ],
+     "tray_ci": [
+      -0.0012,
+      0.0177
+     ]
+    }
+   }
+  },
+  "dinov2": {
+   "accuracy": {
+    "est": 0.876,
+    "plant_ci": [
+     0.8572,
+     0.8937
+    ],
+    "tray_ci": [
+     0.8408,
+     0.9164
+    ]
+   },
+   "flip_rate": {
+    "est": 0.1768,
+    "plant_ci": [
+     0.1368,
+     0.2206
+    ],
+    "tray_ci": [
+     0.0974,
+     0.2149
+    ]
+   },
+   "confidence_gap": {
+    "est": 0.0934,
+    "plant_ci": [
+     0.0802,
+     0.1067
+    ],
+    "tray_ci": [
+     0.0621,
+     0.1087
+    ]
+   }
+  },
+  "dinov2_tta": {
+   "accuracy": {
+    "est": 0.8985,
+    "plant_ci": [
+     0.883,
+     0.9134
+    ],
+    "tray_ci": [
+     0.8685,
+     0.9337
+    ]
+   },
+   "flip_rate": {
+    "est": 0.1427,
+    "plant_ci": [
+     0.107,
+     0.1811
+    ],
+    "tray_ci": [
+     0.0761,
+     0.1755
+    ]
+   },
+   "confidence_gap": {
+    "est": 0.0942,
+    "plant_ci": [
+     0.0829,
+     0.1056
+    ],
+    "tray_ci": [
+     0.0644,
+     0.1092
+    ]
+   },
+   "minus_baseline": {
+    "accuracy": {
+     "est": 0.0225,
+     "plant_ci": [
+      0.0147,
+      0.0311
+     ],
+     "tray_ci": [
+      0.0138,
+      0.0294
+     ]
+    },
+    "flip_rate": {
+     "est": -0.0342,
+     "plant_ci": [
+      -0.0597,
+      -0.0135
+     ],
+     "tray_ci": [
+      -0.0405,
+      -0.0198
+     ]
+    },
+    "confidence_gap": {
+     "est": 0.0008,
+     "plant_ci": [
+      -0.0061,
+      0.0086
+     ],
+     "tray_ci": [
+      -0.0034,
+      0.0033
+     ]
+    }
+   }
+  },
+  "dinov2_wccn": {
+   "accuracy": {
+    "est": 0.8633,
+    "plant_ci": [
+     0.8453,
+     0.8797
+    ],
+    "tray_ci": [
+     0.8268,
+     0.9012
+    ]
+   },
+   "flip_rate": {
+    "est": 0.18,
+    "plant_ci": [
+     0.1429,
+     0.2239
+    ],
+    "tray_ci": [
+     0.1144,
+     0.2116
+    ]
+   },
+   "confidence_gap": {
+    "est": 0.111,
+    "plant_ci": [
+     0.0991,
+     0.1232
+    ],
+    "tray_ci": [
+     0.0774,
+     0.1279
+    ]
+   },
+   "minus_baseline": {
+    "accuracy": {
+     "est": -0.0127,
+     "plant_ci": [
+      -0.0229,
+      -0.0014
+     ],
+     "tray_ci": [
+      -0.0224,
+      -0.0044
+     ]
+    },
+    "flip_rate": {
+     "est": 0.0031,
+     "plant_ci": [
+      -0.0259,
+      0.0292
+     ],
+     "tray_ci": [
+      -0.0058,
+      0.0231
+     ]
+    },
+    "confidence_gap": {
+     "est": 0.0176,
+     "plant_ci": [
+      0.0071,
+      0.0278
+     ],
+     "tray_ci": [
+      0.0078,
+      0.0229
+     ]
+    }
+   }
+  },
+  "cnn": {
+   "accuracy": {
+    "est": 0.929,
+    "plant_ci": [
+     0.9133,
+     0.943
+    ],
+    "tray_ci": [
+     0.9052,
+     0.9542
+    ]
+   },
+   "flip_rate": {
+    "est": 0.0654,
+    "plant_ci": [
+     0.0457,
+     0.0889
+    ],
+    "tray_ci": [
+     0.0496,
+     0.0886
+    ]
+   },
+   "confidence_gap": {
+    "est": 0.0471,
+    "plant_ci": [
+     0.0383,
+     0.0562
+    ],
+    "tray_ci": [
+     0.0316,
+     0.0559
+    ]
+   }
+  },
+  "cnn_tta": {
+   "accuracy": {
+    "est": 0.9385,
+    "plant_ci": [
+     0.9236,
+     0.9515
+    ],
+    "tray_ci": [
+     0.9143,
+     0.9629
+    ]
+   },
+   "flip_rate": {
+    "est": 0.052,
+    "plant_ci": [
+     0.0325,
+     0.0765
+    ],
+    "tray_ci": [
+     0.0368,
+     0.0679
+    ]
+   },
+   "confidence_gap": {
+    "est": 0.0537,
+    "plant_ci": [
+     0.0432,
+     0.0649
+    ],
+    "tray_ci": [
+     0.0338,
+     0.0636
+    ]
+   },
+   "minus_baseline": {
+    "accuracy": {
+     "est": 0.0094,
+     "plant_ci": [
+      0.0058,
+      0.0133
+     ],
+     "tray_ci": [
+      0.0056,
+      0.0145
+     ]
+    },
+    "flip_rate": {
+     "est": -0.0134,
+     "plant_ci": [
+      -0.0217,
+      -0.0059
+     ],
+     "tray_ci": [
+      -0.0239,
+      -0.0074
+     ]
+    },
+    "confidence_gap": {
+     "est": 0.0066,
+     "plant_ci": [
+      0.0011,
+      0.0122
+     ],
+     "tray_ci": [
+      0.0003,
+      0.0101
+     ]
+    }
+   }
+  }
+ },
+ "background_test": {
+  "crops_with_patch": 8466,
+  "chance": 0.125,
+  "background_only_balanced_accuracy": {
+   "est": 0.4137,
+   "plant_ci": [
+    0.3895,
+    0.4389
+   ],
+   "tray_ci": [
+    0.3279,
+    0.4838
+   ]
+  },
+  "plant_balanced_accuracy_same_crops": {
+   "est": 0.8965,
+   "plant_ci": [
+    0.8807,
+    0.9112
+   ],
+   "tray_ci": [
+    0.8795,
+    0.9262
+   ]
+  }
+ }
+}
