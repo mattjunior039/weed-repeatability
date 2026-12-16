@@ -63,4 +63,4 @@ The headline sentence uses the primary model and Fix 1, both named here before a
 
 ## Deviations
 
-None yet.
+1. **16 December 2026, before any model ran: background windows stay on the soil.** A contact sheet of the first patches (one training-split tray, no model involved) showed most windows landing on the tray frame and its white and blue edges, which plant crops rarely contain. Windows are now drawn only inside the rectangle spanned by the photo's plant boxes. Everything else about the background test is unchanged.

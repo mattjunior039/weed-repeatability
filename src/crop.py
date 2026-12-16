@@ -48,10 +48,14 @@ def square(x0, y0, x1, y1, W, H):
     return left, top, left + s, top + s
 
 
-def plant_free(boxes, W, H, rng, tries=50):
-    """A SIZE x SIZE window that overlaps no annotated plant box, or None."""
+def plant_free(boxes, rng, tries=50):
+    """A SIZE x SIZE window that overlaps no annotated plant box, inside the area the boxes span
+    (the soil, not the tray frame), or None."""
+    (lx, ly), (hx, hy) = boxes[:, :2].min(0), boxes[:, 2:].max(0)
+    if hx - lx <= SIZE or hy - ly <= SIZE:
+        return None
     for _ in range(tries):
-        x, y = int(rng.integers(0, W - SIZE)), int(rng.integers(0, H - SIZE))
+        x, y = int(rng.integers(lx, hx - SIZE)), int(rng.integers(ly, hy - SIZE))
         hit = (boxes[:, 0] < x + SIZE) & (boxes[:, 2] > x) & (boxes[:, 1] < y + SIZE) & (boxes[:, 3] > y)
         if not hit.any():
             return x, y, x + SIZE, y + SIZE
@@ -68,7 +72,7 @@ def do_tray(job):
             for bbox_id, x0, y0, x1, y1 in (map(int, r) for r in sel):
                 crop = f"data/crops/{bbox_id}.jpg"
                 im.crop(square(x0, y0, x1, y1, W, H)).resize((SIZE, SIZE), Image.BICUBIC).save(ROOT / crop, quality=95)
-                win = plant_free(all_boxes, W, H, np.random.default_rng([SEED, bbox_id]))
+                win = plant_free(all_boxes, np.random.default_rng([SEED, bbox_id]))
                 bg = f"data/bg/{bbox_id}.jpg" if win else ""
                 if win:
                     im.crop(win).save(ROOT / bg, quality=95)
