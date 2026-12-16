@@ -105,6 +105,8 @@ def main():
 
     # self-checks: no tray or plant in two splits, every class in every split, nothing lost
     assert idx.groupby("tray_id").split.nunique().max() == 1 and idx.groupby("track_id").split.nunique().max() == 1
+    # evaluate.py pairs photos by track_id and date alone, so a plant must never span two trays
+    assert idx.groupby("track_id").tray_id.nunique().max() == 1, "a track_id spans two trays"
     counts = idx.groupby(["species", "split"]).track_id.nunique().unstack().reindex(CLASSES)
     assert counts.notna().all().all(), counts
     assert len(idx) == g.label_id.isin(CLASSES).sum()

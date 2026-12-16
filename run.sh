@@ -14,3 +14,4 @@ $PY src/train.py cnn
 $PY src/evaluate.py
 $PY src/figures.py
 $PY src/posthoc.py
+$PY src/posthoc_size.py

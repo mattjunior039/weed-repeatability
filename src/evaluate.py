@@ -75,8 +75,15 @@ def main():
     rows = np.flatnonzero(idx.split == a.split)
     i, j = same_day_pairs(idx, a.split)
     boot = Boot(idx, rows)
-    plan = subprocess.run(["git", "log", "-1", "--format=%h %cI", "--", "PLAN.md"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    res = {"split": a.split, "plan_md_commit": plan, "crops": len(rows), "plants": int(idx.track_id[rows].nunique()),
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+    # audit trail: the plan and the code this run used, and whether tracked files had uncommitted changes
+    res = {"split": a.split, "plan_md_commit": git("log", "-1", "--format=%h %cI", "--", "PLAN.md"),
+           "code_commit": git("log", "-1", "--format=%h %cI"),
+           "uncommitted_changes": bool(git("status", "--porcelain", "--untracked-files=no")),
+           "crops": len(rows), "plants": int(idx.track_id[rows].nunique()),
+           "plants_with_pairs": int(pd.unique(idx.track_id.to_numpy()[i]).size),
            "trays": int(idx.tray_id[rows].nunique()), "same_day_pairs": len(i), "models": {}}
     draws, flips = {}, {}
     for name in [m + s for m in MODELS for s in ["", *("_" + f for f in FIXES)]]:

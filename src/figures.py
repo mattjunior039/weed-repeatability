@@ -51,7 +51,7 @@ def flip_panel(fig, met):
     ax.set_xlabel("Flip rate: share of same-day pairs where the species call changed (%)")
     fig.suptitle("How often the call changes between two photos of the same plant on the same day",
                  x=0.02, ha="left", fontsize=12, fontweight="bold")
-    fig.text(0.02, 0.905, f"{met['same_day_pairs']:,} same-day pairs of {met['plants']} plants on {met['trays']} held-out trays. "
+    fig.text(0.02, 0.905, f"{met['same_day_pairs']:,} same-day pairs from {met['plants_with_pairs']} plants on {met['trays']} held-out trays. "
              "Dot: flip rate; line: 95% interval, resampling plants.", color=INK2, fontsize=9)
     fig.subplots_adjust(left=0.26, right=0.97, top=0.82, bottom=0.17)
 
@@ -86,6 +86,9 @@ def main():
     a = p.parse_args()
     out = ROOT / "results" / ("" if a.split == "test" else "val")
     met = json.loads((out / "metrics.json").read_text())
+    if "plants_with_pairs" not in met:  # metrics.json written before evaluate.py saved this count
+        idx = pd.read_csv(ROOT / "data" / "index.csv", keep_default_na=False)
+        met["plants_with_pairs"] = int(pd.unique(idx.track_id.to_numpy()[same_day_pairs(idx, a.split)[0]]).size)
     fig = plt.figure(figsize=(10, 7.4), dpi=200, facecolor="white")
     top, bottom = fig.subfigures(2, 1, height_ratios=[1.8, 1])
     flip_panel(top, met)
